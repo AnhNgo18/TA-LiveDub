@@ -1,0 +1,7 @@
+# Thư viện của app TA-LiveDub (Windows). build.bat cài đúng các phiên bản này.
+PySide6-Essentials==6.12.0
+numpy==2.5.5
+sounddevice==0.5.6
+keyring==25.7.0
+pywin32==311; sys_platform == "win32"
+pyinstaller==6.22.3

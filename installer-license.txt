@@ -1,0 +1,48 @@
+﻿TA-LiveDub — GIẤY PHÉP
+Đọc xong, chọn "I accept the agreement" rồi bấm Next để cài.
+
+1. MÃ NGUỒN TA-LIVEDUB
+Theo giấy phép MIT (toàn văn ở cuối trang này). Bạn được dùng miễn phí, kể cả cho mục đích thương mại; app được cung cấp "nguyên trạng", không kèm bảo đảm.
+
+2. THƯ VIỆN MÃ NGUỒN MỞ ĐI KÈM
+App gói kèm các thư viện mã nguồn mở (Python, Qt/PySide6, NumPy, PortAudio/sounddevice, keyring, pywin32...). Mỗi thư viện giữ giấy phép riêng (MIT, BSD, PSF, LGPL...). Toàn văn giấy phép và ghi công được cài cùng app, ở:
+    <thư mục cài>\_internal\licenses
+
+Qt và PySide6 theo giấy phép LGPL-3.0: chúng là các file DLL riêng, không bị sửa đổi; bạn có quyền thay bằng bản khác tương thích. Nơi lấy mã nguồn đúng phiên bản ghi trong file THIRD_PARTY_NOTICES.md (trong thư mục licenses ở trên).
+
+3. MODEL VÀ GIỌNG ĐỌC
+Bộ cài này KHÔNG chứa model AI hay giọng đọc. Khi bạn bấm tải, app tải thẳng từ trang gốc (Hugging Face, GitHub). Mỗi mục theo giấy phép riêng của tác giả:
+  - Model dịch Gemma 3 (Google): Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms. Phải tuân theo Gemma Prohibited Use Policy: gemma.ai/resources/prohibited-use
+  - Gemma 4 E4B (Google), Qwen3.5 4B (Alibaba Qwen): Apache-2.0.
+  - Piper TTS: GPL-3.0. Giọng CSA: MIT. Giọng Mai (vais1000): MIT, dữ liệu huấn luyện VAIS-1000 theo CC BY 4.0.
+  - VieNeu-TTS v3 Turbo và MOSS Audio Tokenizer: Apache-2.0.
+  - llama.cpp: MIT.
+Tải và dùng một model nghĩa là bạn đồng ý với giấy phép của model đó.
+
+4. DỊCH VỤ BÊN NGOÀI
+Nếu bạn tự chọn dịch qua API (dịch vụ trên mạng), LM Studio hoặc TA-LiveSub Server ở máy khác, việc dùng các dịch vụ đó theo điều khoản của nhà cung cấp.
+
+------------------------------------------------------------
+TOÀN VĂN GIẤY PHÉP MIT
+
+MIT License
+
+Copyright (c) 2026 TA-LiveDub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

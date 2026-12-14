@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>TA-LiveDub</string>
+	<key>CFBundleExecutable</key>
+	<string>LiveDub</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.livedub.translator</string>
+	<key>CFBundleName</key>
+	<string>TA-LiveDub</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>3.0.1</string>
+	<key>CFBundleVersion</key>
+	<string>19</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>TA-LiveDub kết nối máy khác trong mạng nhà để dịch và tạo giọng đọc (TA-LiveSub Server, LM Studio).</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>TA-LiveDub cần nghe micro / thiết bị ngoài để dịch và lồng tiếng lời nói.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>TA-LiveDub dùng nhận dạng giọng nói của Apple để chuyển lời nói thành chữ.</string>
+</dict>
+</plist>

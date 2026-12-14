@@ -1,0 +1,27 @@
+# Môi trường và kết quả build (tạo lại bằng build.bat)
+.venv/
+.venv-build/
+.venv-*.old/
+/tools/
+build/
+dist/
+Output/
+__pycache__/
+*.pyc
+
+# Model, giọng đọc, dữ liệu người dùng: không bao giờ đưa lên (app tự tải từ trang gốc)
+*.gguf
+*.onnx
+*.onnx.json
+*.bin
+*.safetensors
+*.part
+
+# Cài đặt / khoá cá nhân
+settings.json
+*.tmp
+.env
+
+# Ghi chú riêng cho Claude; file rác macOS
+CLAUDE.md
+.DS_Store
