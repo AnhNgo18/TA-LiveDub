@@ -48,8 +48,8 @@ Yêu cầu: Mac chip Apple (M1 trở lên), macOS 14 trở lên. Mac chip Intel 
 
 ## Dịch và đọc trên máy ngoài
 
-Trên máy thứ hai (Windows), cài **TA-LiveSub Server** bản 1.2 trở lên (file `TA-LiveSub-Server-Setup-1.3.exe` ở mục
-Releases của kho TA-LiveSub) rồi cài model dịch và giọng đọc ngay trong cửa sổ server. Trong TA-LiveDub, mục
+Trên máy thứ hai (Windows), cài **TA-LiveSub Server** bản 1.2 trở lên (file `TA-LiveSub-Server-Setup-1.3.exe` có sẵn ở
+mục Releases của kho này) rồi cài model dịch và giọng đọc ngay trong cửa sổ server. Trong TA-LiveDub, mục
 **Dịch và đọc trên** chọn **Máy ngoài** → **Tìm máy** (hoặc gõ IP máy đó). Hai máy phải cùng mạng nhà; tường lửa
 Windows hỏi thì cho phép mạng **Private**. Mất kết nối giữa chừng: app tạm dịch và đọc trên máy này (nếu đã cài) và
 tự nối lại. Chọn **Máy này** thì app chạy độc lập như cũ.
