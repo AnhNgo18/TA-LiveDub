@@ -31,6 +31,9 @@ LLAMA_TAG = "b12819"   # cùng bản với app Mac
 LLAMA_URL = f"{GH}/ggml-org/llama.cpp/releases/download/{LLAMA_TAG}/llama-{LLAMA_TAG}-bin-win-vulkan-x64.zip"
 PIPER_PACKAGE = "piper-tts==1.8.0"
 VIENEU_PACKAGE = "vieneu==3.8.5"
+# VieNeu chỉ đòi tokenizers>=0.20, không chặn bản trên. tokenizers 1.0.0 (16/12/2026) bỏ Tokenizer.encode nên
+# VieNeu cài mới bị lỗi "'tokenizers.Tokenizer' object has no attribute 'encode'": khoá về 0.x (đã thử với 0.23.3).
+VIENEU_PINS = ["tokenizers>=0.20,<1.0"]
 
 
 PIPER_VOICES = [
@@ -147,7 +150,7 @@ class SetupManager:
 
     def _install_vieneu(self):
         self._python("vieneu")
-        self._venv("vieneu-venv", VIENEU_PACKAGE, "vieneu")
+        self._venv("vieneu-venv", VIENEU_PACKAGE, "vieneu", VIENEU_PINS)
         self._copy_script("vieneu_server.py")
         hf = self.data / "models" / "hf"
         hf.mkdir(parents=True, exist_ok=True)
@@ -172,7 +175,7 @@ class SetupManager:
         tgz.unlink(missing_ok=True)
         return py
 
-    def _venv(self, name, package, key):
+    def _venv(self, name, package, key, extra=()):
         py = self._python(key)
         venv = self.data / "tts" / name
         if not venv_python(self.data, name).exists():
@@ -181,7 +184,7 @@ class SetupManager:
             self._exec([str(py), "-m", "venv", str(venv)])
         self.on_state(key, f"Cài thư viện {package} (có thể mất vài phút)…", None, "working")
         self._exec([str(venv_python(self.data, name)), "-m", "pip", "install",
-                    "--disable-pip-version-check", "--no-input", package])
+                    "--disable-pip-version-check", "--no-input", package, *extra])
 
     def _copy_script(self, name):
         src = resources.path("tts", name)

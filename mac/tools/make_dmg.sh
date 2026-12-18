@@ -44,6 +44,11 @@ CÀI EXTENSION CHROME (để lồng tiếng YouTube)
 8. Mở video YouTube có phụ đề → bấm biểu tượng TA-LiveDub → "Lồng tiếng video này".
    Lần đầu app dừng video vài giây để dịch trước, rồi tự phát.
 
+CÓ GÌ MỚI Ở BẢN 3.0.2
+- Sửa lỗi cài giọng VieNeu báo "'tokenizers.Tokenizer' object has no attribute 'encode'". Ngày 16/12/2026
+  thư viện tokenizers ra bản 1.0.0 không tương thích với VieNeu; app nay khoá về bản cũ chạy ổn định.
+  Ai đã gặp lỗi: cài bản này rồi mở "Cài đặt model…", bấm cài lại giọng VieNeu.
+
 CÓ GÌ MỚI Ở BẢN 3.0.1
 - Sửa lỗi đọc nửa câu: phụ đề tự sinh của YouTube xuống dòng giữa câu ("anh đã ăn cơm chưa cơm hôm nay"
   | "rất là ngon đấy") giờ được ghép lại và đọc liền thành một câu, như bản Windows.

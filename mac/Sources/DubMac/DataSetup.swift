@@ -16,6 +16,22 @@ enum Downloads {
     static let llama = "https://github.com/ggml-org/llama.cpp/releases/download/\(llamaTag)/llama-\(llamaTag)-bin-macos-arm64.tar.gz"
     static let piperPackage = "piper-tts==1.8.0"
     static let vieneuPackage = "vieneu==3.8.5"
+    /// VieNeu chỉ đòi tokenizers>=0.20, không chặn bản trên. tokenizers 1.0.0 (16/12/2026) bỏ Tokenizer.encode nên
+    /// VieNeu cài mới bị lỗi "'tokenizers.Tokenizer' object has no attribute 'encode'": khoá về 0.x (đã thử 0.23.3).
+    static let vieneuPins = ["tokenizers>=0.20,<1.0"]
+
+    /// Môi trường VieNeu cài sau 16/12/2026 có tokenizers 1.x (bị lỗi): coi như chưa cài để người dùng bấm cài lại.
+    static func vieneuBroken(in d: URL) -> Bool {
+        let lib = d.appendingPathComponent("tts/vieneu-venv/lib")
+        let fm = FileManager.default
+        for py in (try? fm.contentsOfDirectory(atPath: lib.path)) ?? [] {
+            let sp = lib.appendingPathComponent(py).appendingPathComponent("site-packages")
+            if ((try? fm.contentsOfDirectory(atPath: sp.path)) ?? []).contains(where: { $0.hasPrefix("tokenizers-1.") }) {
+                return true
+            }
+        }
+        return false
+    }
 
     /// Giọng Piper: (tên file trong models/piper, URL không kèm đuôi, dung lượng .onnx)
     static let piperVoices: [(file: String, url: String, bytes: Int64)] = {
@@ -89,7 +105,7 @@ enum SetupItem: Hashable, Identifiable {
                 && Downloads.piperVoices.allSatisfy { has("models/piper/\($0.file).onnx") && has("models/piper/\($0.file).onnx.json") }
         case .vieneu:
             return has("tts/vieneu-venv/bin/python") && has("tts/vieneu_server.py")
-                && has("models/hf/hub/models--pnnbao-ump--VieNeu-TTS-v3-Turbo")
+                && has("models/hf/hub/models--pnnbao-ump--VieNeu-TTS-v3-Turbo") && !Downloads.vieneuBroken(in: d)
         }
     }
 
@@ -263,7 +279,7 @@ final class SetupManager: ObservableObject {
     private func installVieneu() async throws {
         let item = SetupItem.vieneu
         try await ensurePython(item)
-        try await makeVenv("vieneu-venv", package: Downloads.vieneuPackage, item: item)
+        try await makeVenv("vieneu-venv", package: Downloads.vieneuPackage, extra: Downloads.vieneuPins, item: item)
         try copyScript("vieneu_server")
         // Tạo model một lần để thư viện tự tải về models/hf, rồi đọc thử một câu.
         let hf = path("models/hf")
@@ -289,7 +305,7 @@ final class SetupManager: ObservableObject {
         try? fm.removeItem(at: tgz)
     }
 
-    private func makeVenv(_ name: String, package: String, item: SetupItem) async throws {
+    private func makeVenv(_ name: String, package: String, extra: [String] = [], item: SetupItem) async throws {
         let venv = path("tts/\(name)")
         if !fm.fileExists(atPath: venv.appendingPathComponent("bin/python").path) {
             states[item] = .working("Tạo môi trường Python…", nil)
@@ -298,7 +314,7 @@ final class SetupManager: ObservableObject {
         }
         states[item] = .working("Cài thư viện \(package) (có thể mất vài phút)…", nil)
         try await run(venv.appendingPathComponent("bin/python").path,
-                      ["-m", "pip", "install", "--disable-pip-version-check", "--no-input", package])
+                      ["-m", "pip", "install", "--disable-pip-version-check", "--no-input", package] + extra)
     }
 
     private func copyScript(_ name: String) throws {

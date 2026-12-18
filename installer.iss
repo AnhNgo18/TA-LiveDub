@@ -1,6 +1,6 @@
 ﻿; Inno Setup: tạo file cài đặt TA-LiveDub-Setup-<phiên bản>.exe từ dist\TA-LiveDub.
 ; Chạy qua build.bat, không cần gọi tay.
-#define AppVersion "3.0.1"
+#define AppVersion "3.0.2"
 
 [Setup]
 AppId={{B3F7A2D4-1C6E-4F9A-8E25-6D0C9B7A4E52}

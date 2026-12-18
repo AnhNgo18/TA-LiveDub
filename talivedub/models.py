@@ -1,7 +1,7 @@
 """Các lựa chọn cố định, giống bản Mac (Sources/DubCore/Models.swift, Sources/DubMac/LlamaServer.swift)."""
 
 APP_NAME = "TA-LiveDub"
-VERSION = "3.0.1"
+VERSION = "3.0.2"
 
 BRIDGE_PORT = 38600   # extension Chrome nói chuyện với app ở cổng này (giống bản Mac, extension dùng chung)
 LLAMA_PORT = 8090     # llama-server của LiveDub (LiveSub dùng 8089)

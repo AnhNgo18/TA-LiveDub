@@ -2,7 +2,7 @@
 rem ============================================================
 rem  Tao file cai dat TA-LiveDub cho Windows.
 rem  Bam dup file nay. Lan dau can mang (tai ~250 MB cong cu), mat 5-15 phut.
-rem  Ket qua: Output\TA-LiveDub-Setup-3.0.1.exe
+rem  Ket qua: Output\TA-LiveDub-Setup-3.0.2.exe
 rem ============================================================
 setlocal
 chcp 65001 >nul

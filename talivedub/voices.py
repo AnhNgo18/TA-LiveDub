@@ -82,6 +82,10 @@ def voice_root(kind: str, roots: list[Path]) -> Path | None:
             continue
         if kind == "vieneu" and not (r / "models" / "hf" / "hub").exists():
             continue
+        # tokenizers 1.x (cài sau 16/12/2026) làm VieNeu lỗi: coi như chưa cài để người dùng bấm cài lại (lần cài
+        # lại khoá tokenizers về 0.x, xem VIENEU_PINS trong setup_manager.py).
+        if kind == "vieneu" and any((r / "tts" / venv).glob("**/site-packages/tokenizers-1.*.dist-info")):
+            continue
         if kind == "piper" and not piper_voices(r):
             continue
         return r
